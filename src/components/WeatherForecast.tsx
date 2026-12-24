@@ -1,6 +1,17 @@
 import React, { useState } from "react";
-import type { DayForecast } from "../types/types";
 import SampleBadge from "./SampleBadge";
+
+type WeatherCondition = "sunny" | "cloudy" | "rainy" | "snowy";
+
+interface DayForecast {
+  date: string;
+  day: string;
+  condition: WeatherCondition;
+  highTemp: number;
+  lowTemp: number;
+  isWeekend: boolean;
+  isSunday: boolean;
+}
 
 const DayCard: React.FC<{ forecast: DayForecast }> = ({ forecast }) => {
   const { date, day, condition, highTemp, lowTemp, isWeekend, isSunday } =

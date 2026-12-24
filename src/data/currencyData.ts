@@ -1,4 +1,10 @@
-import type { Currency } from "../types/currency";
+export interface Currency {
+  code: string;
+  name: string;
+  flag: string;
+  bankBuysNotes: number;
+  bankBuysTC: number;
+}
 
 export const currencyData: Currency[] = [
   {

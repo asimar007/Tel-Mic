@@ -1,6 +1,5 @@
 import React from "react";
-import { currencyData } from "../data/currencyData";
-import type { Currency } from "../types/currency";
+import { currencyData, type Currency } from "../data/currencyData";
 import SampleBadge from "./SampleBadge";
 
 interface CurrencyRowProps {
