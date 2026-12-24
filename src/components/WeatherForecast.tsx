@@ -1,6 +1,47 @@
 import React, { useState } from "react";
 import type { DayForecast } from "../types/types";
 
+const DayCard: React.FC<{ forecast: DayForecast }> = ({ forecast }) => {
+  const { date, day, condition, highTemp, lowTemp, isWeekend, isSunday } =
+    forecast;
+
+  return (
+    <div className="flex flex-col items-center text-center">
+      <div
+        className={`text-xs font-semibold ${
+          isSunday
+            ? "text-red-500"
+            : isWeekend
+            ? "text-blue-400"
+            : "text-white"
+        }`}
+      >
+        {date}({day})
+      </div>
+      <div className="text-xl my-1">
+        {(() => {
+          switch (condition) {
+            case "sunny":
+              return "☀️";
+            case "cloudy":
+              return "☁️";
+            case "rainy":
+              return "🌧️";
+            case "snowy":
+              return "❄️";
+            default:
+              return "☀️";
+          }
+        })()}
+      </div>
+      <div className="flex gap-2 text-xs">
+        <span className="text-red-500">{highTemp}</span>
+        <span className="text-blue-400">{lowTemp}</span>
+      </div>
+    </div>
+  );
+};
+
 const WeatherForecast: React.FC = () => {
   const [forecastData] = useState<DayForecast[]>([
     {
@@ -67,48 +108,6 @@ const WeatherForecast: React.FC = () => {
       isSunday: false,
     },
   ]);
-
-  // DayCard component remains unchanged to maintain UI
-  const DayCard: React.FC<{ forecast: DayForecast }> = ({ forecast }) => {
-    const { date, day, condition, highTemp, lowTemp, isWeekend, isSunday } =
-      forecast;
-
-    return (
-      <div className="flex flex-col items-center text-center">
-        <div
-          className={`text-xs font-semibold ${
-            isSunday
-              ? "text-red-500"
-              : isWeekend
-              ? "text-blue-400"
-              : "text-white"
-          }`}
-        >
-          {date}({day})
-        </div>
-        <div className="text-xl my-1">
-          {(() => {
-            switch (condition) {
-              case "sunny":
-                return "☀️";
-              case "cloudy":
-                return "☁️";
-              case "rainy":
-                return "🌧️";
-              case "snowy":
-                return "❄️";
-              default:
-                return "☀️";
-            }
-          })()}
-        </div>
-        <div className="flex gap-2 text-xs">
-          <span className="text-red-500">{highTemp}</span>
-          <span className="text-blue-400">{lowTemp}</span>
-        </div>
-      </div>
-    );
-  };
 
   // UI remains unchanged to maintain the same design
   return (

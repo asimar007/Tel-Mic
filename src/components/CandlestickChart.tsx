@@ -47,10 +47,8 @@ const CandlestickChart: React.FC = () => {
     container.current.appendChild(script);
 
     return () => {
-      if (container.current && scriptRef.current) {
-        container.current.removeChild(scriptRef.current);
-        scriptRef.current = null;
-      }
+      script.remove();
+      scriptRef.current = null;
     };
   }, []);
 

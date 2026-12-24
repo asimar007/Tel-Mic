@@ -3,6 +3,12 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@theme {
+  --text-fluid-sm: clamp(0.8rem, 0.17vw + 0.76rem, 0.89rem);
+  --text-fluid-base: clamp(1rem, 0.34vw + 0.91rem, 1.19rem);
+  --text-fluid-lg: clamp(1.25rem, 0.61vw + 1.1rem, 1.58rem);
+}
+
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
