@@ -2,13 +2,11 @@ import React, { useEffect, useRef, memo } from "react";
 
 const CandlestickChart: React.FC = () => {
   const container = useRef<HTMLDivElement>(null);
-  const scriptRef = useRef<HTMLScriptElement | null>(null);
 
   useEffect(() => {
-    if (scriptRef.current || !container.current) return;
+    if (!container.current) return;
 
     const script = document.createElement("script");
-    scriptRef.current = script;
     script.src =
       "https://s3.tradingview.com/external-embedding/embed-widget-symbol-overview.js";
     script.type = "text/javascript";
@@ -48,7 +46,6 @@ const CandlestickChart: React.FC = () => {
 
     return () => {
       script.remove();
-      scriptRef.current = null;
     };
   }, []);
 

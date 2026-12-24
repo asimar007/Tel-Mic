@@ -1,4 +1,3 @@
-import "./App.css";
 import SalesDashboard from "./components/SalesDashboard";
 import WeatherForecast from "./components/WeatherForecast";
 import DateTime from "./components/DateTime";

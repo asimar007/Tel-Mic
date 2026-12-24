@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import type { DayForecast } from "../types/types";
+import SampleBadge from "./SampleBadge";
 
 const DayCard: React.FC<{ forecast: DayForecast }> = ({ forecast }) => {
   const { date, day, condition, highTemp, lowTemp, isWeekend, isSunday } =
@@ -111,13 +112,14 @@ const WeatherForecast: React.FC = () => {
 
   // UI remains unchanged to maintain the same design
   return (
-    <div className="border border-blue-900 rounded-lg p-1 from-blue-950 to-blue-900 w-full shadow-xl">
+    <div className="border border-blue-900 rounded-lg p-1 w-full shadow-xl">
       <div className="text-white">
         <div className="flex items-center justify-center gap-2 mb-1">
           <div className="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></div>
           <div className="text-lg font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">
             名古屋
           </div>
+          <SampleBadge />
         </div>
         <div className="grid grid-cols-7 gap-2">
           {forecastData.map((day, index) => (

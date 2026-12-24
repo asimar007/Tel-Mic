@@ -1,6 +1,7 @@
 import React from "react";
 import { currencyData } from "../data/currencyData";
 import type { Currency } from "../types/currency";
+import SampleBadge from "./SampleBadge";
 
 interface CurrencyRowProps {
   currency: Currency;
@@ -42,6 +43,8 @@ const CurrencyRate: React.FC = () => {
               <span className="text-cyan-400 font-medium text-sm sm:text-base tracking-wider">
                 Currency
               </span>
+              <br />
+              <SampleBadge />
             </th>
             <th className="p-2 text-right">
               <span className="text-yellow-300 font-semibold text-center block text-sm sm:text-base">

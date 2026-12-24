@@ -1,6 +1,6 @@
-import { motion } from "framer-motion";
 import { TrendingUp, TrendingDown, ArrowRight } from "lucide-react";
 import { useState } from "react";
+import SampleBadge from "./SampleBadge";
 
 interface NikkeiTickerProps {
   currentValue: number;
@@ -46,11 +46,8 @@ function NikkeiTicker({ currentValue, change }: NikkeiTickerProps) {
     : ArrowRight;
 
   return (
-    <motion.div
-      className="w-full bg-gradient-to-br from-gray-900 to-black rounded-sm overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 border border-blue-900"
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
+    <div
+      className="w-full bg-gradient-to-br from-gray-900 to-black rounded-sm overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 border border-blue-900 animate-in fade-in slide-in-from-bottom-[20px] animation-duration-500"
     >
       {/* Header */}
       <div className="bg-gradient-to-r from-blue-900 to-black flex justify-between items-center border-b border-blue-500/30">
@@ -59,6 +56,7 @@ function NikkeiTicker({ currentValue, change }: NikkeiTickerProps) {
           <span className="text-sm sm:text-base md:text-lg font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">
             日経平均株価
           </span>
+          <SampleBadge />
         </div>
         <span className="text-sm sm:text-base md:text-lg text-blue-200">
           Nikkei 225
@@ -68,11 +66,8 @@ function NikkeiTicker({ currentValue, change }: NikkeiTickerProps) {
       {/* Content */}
       <div className="flex flex-col divide-y divide-blue-900/50">
         {/* Current Value */}
-        <motion.div
-          className="bg-gradient-to-r from-blue-600 to-blue-500 text-white flex justify-between items-center p-1 sm:p-4"
-          initial={{ x: -20, opacity: 0 }}
-          animate={{ x: 0, opacity: 1 }}
-          transition={{ delay: 0.2, duration: 0.4 }}
+        <div
+          className="bg-gradient-to-r from-blue-600 to-blue-500 text-white flex justify-between items-center p-1 sm:p-4 animate-in fade-in slide-in-from-left-[20px] animation-duration-400 delay-200 fill-mode-backwards"
         >
           <div className="flex flex-col">
             <span className="text-sm sm:text-base font-bold text-white">
@@ -80,28 +75,22 @@ function NikkeiTicker({ currentValue, change }: NikkeiTickerProps) {
             </span>
             <span className="text-xs sm:text-sm text-white">Current</span>
           </div>
-          <motion.span
-            className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-white"
-            initial={{ scale: 0.9 }}
-            animate={{ scale: 1 }}
-            transition={{ delay: 0.3, type: "spring", stiffness: 200 }}
+          <span
+            className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-white animate-in zoom-in-90 animation-duration-500 delay-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] fill-mode-backwards"
           >
             {formattedCurrentValue}
-          </motion.span>
-        </motion.div>
+          </span>
+        </div>
 
         {/* Change */}
-        <motion.div
-          className={`flex justify-between items-center p-1 sm:p-4 ${
+        <div
+          className={`flex justify-between items-center p-1 sm:p-4 animate-in fade-in slide-in-from-right-[20px] animation-duration-400 delay-400 fill-mode-backwards ${
             isPositive
               ? "bg-gradient-to-r from-green-600 to-green-500"
               : isNegative
               ? "bg-gradient-to-r from-red-600 to-red-500"
               : "bg-gradient-to-r from-gray-600 to-gray-500"
           }`}
-          initial={{ x: 20, opacity: 0 }}
-          animate={{ x: 0, opacity: 1 }}
-          transition={{ delay: 0.4, duration: 0.4 }}
         >
           <div className="flex flex-col">
             <span className="text-sm sm:text-base font-bold text-white">
@@ -115,16 +104,16 @@ function NikkeiTicker({ currentValue, change }: NikkeiTickerProps) {
                 {isNegative && "-"}
                 {formattedChange}
               </span>
-              <DirectionIcon className="text-xl sm:text-2xl md:text-3xl lg:text-4xl" />
+              <DirectionIcon className="size-5 sm:size-6 md:size-7.5 lg:size-9" />
             </div>
             <span className="text-sm text-white/80">
               {isNegative && ""}
               {percentChange}%
             </span>
           </div>
-        </motion.div>
+        </div>
       </div>
-    </motion.div>
+    </div>
   );
 }
 
